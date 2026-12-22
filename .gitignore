@@ -1,0 +1,32 @@
+# Node.js dependencies and generated web output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+
+# .NET build output and IDE state
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.cache
+*.pdb
+*.exe
+*.dll
+
+# Local environment, logs and OS files
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor-local files (keep shared workspace configuration)
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

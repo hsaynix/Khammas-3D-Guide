@@ -1,0 +1,14 @@
+{
+  "editor.formatOnSave": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.wordWrap": "on",
+  "editor.tabSize": 2,
+  "files.autoSave": "afterDelay",
+  "explorer.compactFolders": false,
+  "workbench.iconTheme": "material-icon-theme",
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/dist": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "khammas-desktop-suite",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=khammas-web",
+    "build": "npm run build --workspace=khammas-web",
+    "lint": "npm run lint --workspace=khammas-web",
+    "check": "npm run check --workspace=khammas-web",
+    "preview": "npm run preview --workspace=khammas-web",
+    "desktop:build": "dotnet build apps/desktop/Khammas.csproj --configuration Release",
+    "desktop:clean": "dotnet clean apps/desktop/Khammas.csproj"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "npm": ">=10.0.0"
+  },
+  "description": "Khammas web and Windows desktop companion applications"
+}
