@@ -59,7 +59,7 @@ const panelStyle = (position, size, width, type = 'menu') => {
 
   const panelWidth = Math.min(
     width,
-    Math.max(160, viewportWidth - PANEL_GAP * 2),
+    Math.max(120, viewportWidth - PANEL_GAP * 2),
   )
 
   const petHeight = size * PET_HEIGHT_RATIO
@@ -68,9 +68,13 @@ const panelStyle = (position, size, width, type = 'menu') => {
     viewportHeight - position.y - petHeight - PANEL_GAP * 2
 
   const openAbove = spaceAbove >= spaceBelow
+
   const availableHeight = Math.max(
     120,
-    openAbove ? spaceAbove : spaceBelow,
+    Math.min(
+      viewportHeight - PANEL_GAP * 2,
+      openAbove ? spaceAbove : spaceBelow,
+    ),
   )
 
   const left = clamp(
@@ -130,7 +134,7 @@ function MenuAction({
             : iconBoxClass
         }`}
       >
-        <Icon size={16} strokeWidth={2} />
+        <Icon size={16} strokeWidth={2} aria-hidden="true" />
       </span>
 
       <span className="min-w-0 flex-1">{children}</span>
@@ -154,8 +158,9 @@ function ExpressionButton({ icon: Icon, label, onClick }) {
       className="group flex min-h-[66px] flex-col items-center justify-center gap-2 rounded-xl border border-[#F1E4DF] bg-[#FFFBF8] px-2 py-2 text-[10px] font-semibold text-[#344054] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FDBA9B] hover:bg-[#FFF0EB] hover:text-[#EA624F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97360]"
     >
       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#667085] shadow-sm transition-colors group-hover:text-[#EA624F]">
-        <Icon size={17} strokeWidth={2} />
+        <Icon size={17} strokeWidth={2} aria-hidden="true" />
       </span>
+
       {label}
     </button>
   )
@@ -465,7 +470,8 @@ export default function KhammasPet() {
   }
 
   const changeSize = () => {
-    const nextIndex = (SIZES.indexOf(size) + 1) % SIZES.length
+    const currentIndex = SIZES.indexOf(size)
+    const nextIndex = (currentIndex + 1) % SIZES.length
     const nextSize = SIZES[nextIndex]
     const current = positionRef.current
 
@@ -607,20 +613,23 @@ export default function KhammasPet() {
   const row = action.row
 
   const characterStyle = {
-    backgroundImage: "url('/images/khammas.webp')",
+    backgroundImage: `url("${import.meta.env.BASE_URL}images/khammas.webp")`,
     backgroundSize: '800% 1100%',
     backgroundPosition: `${(column / 7) * 100}% ${(row / 10) * 100}%`,
+    backgroundRepeat: 'no-repeat',
+    filter: 'drop-shadow(0 8px 12px rgb(23 32 51 / 16%))',
   }
 
   return (
     <div
-      className={`pointer-events-none fixed z-[2147483000] isolate h-[calc(var(--pet-size)*13/12)] w-[var(--pet-size)] select-none touch-none ${
+      className={`pointer-events-none fixed z-[2147483000] isolate select-none touch-none ${
         dragging ? 'is-dragging' : ''
       }`}
       style={{
         left: `${position.x}px`,
         top: `${position.y}px`,
-        '--pet-size': `${size}px`,
+        width: `${size}px`,
+        height: `${size * PET_HEIGHT_RATIO}px`,
       }}
       onPointerMove={moveDrag}
       onPointerUp={endDrag}
@@ -640,11 +649,7 @@ export default function KhammasPet() {
         }}
         aria-expanded={chatOpen}
         onClick={handlePetClick}
-        style={{
-          ...characterStyle,
-          backgroundRepeat: 'no-repeat',
-          filter: 'drop-shadow(0 8px 12px rgb(23 32 51 / 16%))',
-        }}
+        style={characterStyle}
       />
 
       {/* Menu toggle */}
@@ -657,7 +662,7 @@ export default function KhammasPet() {
         aria-controls="khammas-pet-menu"
         onClick={toggleMenu}
       >
-        <Settings2 size={16} />
+        <Settings2 size={16} aria-hidden="true" />
       </button>
 
       {/* Controls menu */}
@@ -686,7 +691,7 @@ export default function KhammasPet() {
             </div>
 
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF0EB] text-[#EA624F]">
-              <Sparkles size={19} />
+              <Sparkles size={19} aria-hidden="true" />
             </div>
           </div>
 
@@ -811,11 +816,11 @@ export default function KhammasPet() {
             className="mt-3 flex min-h-11 w-full items-center gap-3 rounded-xl bg-[#F97360] px-3 py-2.5 text-left text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EA624F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97360] focus-visible:ring-offset-2"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
-              <MessageCircle size={17} />
+              <MessageCircle size={17} aria-hidden="true" />
             </span>
 
             <span className="flex-1">Chat with Khammas</span>
-            <ChevronRight size={16} />
+            <ChevronRight size={16} aria-hidden="true" />
           </button>
 
           <p className="mt-3 text-center text-[9px] text-[#98A0AE]">
@@ -859,7 +864,7 @@ export default function KhammasPet() {
               onClick={closePanels}
               className="flex h-8 w-8 items-center justify-center rounded-lg text-[#667085] transition-colors hover:bg-[#FFF0EB] hover:text-[#EA624F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97360]"
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
 
@@ -908,7 +913,7 @@ export default function KhammasPet() {
               disabled={!chatText.trim()}
               className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[#F97360] text-white transition-all hover:bg-[#EA624F] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97360] focus-visible:ring-offset-2"
             >
-              <Send size={16} />
+              <Send size={16} aria-hidden="true" />
             </button>
           </form>
 

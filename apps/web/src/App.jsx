@@ -36,6 +36,12 @@ import {
 } from 'lucide-react'
 
 // ============================================================
+// ASSETS
+// ============================================================
+
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`
+
+// ============================================================
 // NAVIGATION
 // ============================================================
 
@@ -314,7 +320,9 @@ function SectionHeading({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
-      className={`max-w-2xl ${centered ? 'mx-auto text-center' : ''}`}
+      className={`max-w-2xl ${
+        centered ? 'mx-auto text-center' : ''
+      }`}
     >
       <p className="mb-4 text-xs font-bold tracking-[0.2em] text-coral-dark">
         {eyebrow}
@@ -326,7 +334,11 @@ function SectionHeading({
       </h2>
 
       {description && (
-        <p className="mt-5 max-w-xl text-base leading-8 text-muted sm:text-lg">
+        <p
+          className={`mt-5 max-w-xl text-base leading-8 text-muted sm:text-lg ${
+            centered ? 'mx-auto' : ''
+          }`}
+        >
           {description}
         </p>
       )}
@@ -453,12 +465,14 @@ function App() {
     }
   }, [mobileMenuOpen])
 
-  const closeMenu = () => setMobileMenuOpen(false)
+  const closeMenu = () => {
+    setMobileMenuOpen(false)
+    menuButtonRef.current?.focus()
+  }
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen overflow-x-clip bg-white text-navy">
-
         {/* SKIP NAVIGATION */}
 
         <a
@@ -472,7 +486,6 @@ function App() {
 
         <header className="relative z-30 bg-cream-soft">
           <div className="mx-auto flex min-h-[84px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-
             <a
               href="#home"
               className="font-display text-3xl font-extrabold tracking-[-0.07em] text-navy transition-colors hover:text-coral-dark"
@@ -554,7 +567,6 @@ function App() {
         {/* MAIN */}
 
         <main id="main-content" ref={mainRef} tabIndex={-1}>
-
           {/* HERO */}
 
           <section
@@ -572,7 +584,6 @@ function App() {
             />
 
             <div className="relative z-10 mx-auto grid min-h-[680px] max-w-7xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 md:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-10 lg:pb-28 lg:pt-12">
-
               {/* HERO IMAGE */}
 
               <motion.div
@@ -590,7 +601,7 @@ function App() {
                 />
 
                 <img
-                  src="/images/khammas-final.webp"
+                  src={asset('images/khammas-final.webp')}
                   alt="Khammas, your interactive digital companion"
                   width={700}
                   height={700}
@@ -778,7 +789,6 @@ function App() {
 
           <section className="overflow-hidden bg-cream-soft py-24 lg:py-32">
             <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
-
               <div className="gsap-reveal">
                 <p className="mb-4 text-xs font-bold tracking-[0.2em] text-coral-dark">
                   KNOW YOUR WEBSITE
@@ -956,7 +966,7 @@ function App() {
           >
             <div className="flex items-center justify-center">
               <img
-                src="/images/khammas-final.webp"
+                src={asset('images/khammas-final.webp')}
                 alt="Khammas digital companion"
                 width={500}
                 height={500}
@@ -1174,7 +1184,6 @@ function App() {
         <footer className="bg-cream-soft">
           <div className="mx-auto max-w-7xl px-5 pb-7 pt-16 sm:px-8 lg:px-10">
             <div className="grid gap-12 border-b border-navy/10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1.2fr] lg:gap-10">
-
               <div>
                 <a
                   href="#home"
@@ -1296,7 +1305,6 @@ function App() {
         {/* FLOATING KHAMMAS CHARACTER */}
 
         <KhammasPet />
-
       </div>
     </MotionConfig>
   )
