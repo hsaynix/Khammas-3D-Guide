@@ -1,55 +1,836 @@
-/* Floating Khammas companion - isolated styles */
+
+/* =========================================
+   KHAMMAS — FLOATING COMPANION
+   Landing Page Theme
+========================================= */
+
 .khammas-pet-root {
-  position: fixed; z-index: 2147483000; width: var(--pet-size);
-  height: calc(var(--pet-size) * 13 / 12); pointer-events: none;
-  user-select: none; -webkit-user-select: none; touch-action: none;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --pet-ink: #172033;
+  --pet-ink-soft: #243149;
+  --pet-coral: #f97360;
+  --pet-coral-dark: #ea624f;
+  --pet-coral-soft: #fff0eb;
+  --pet-peach: #fdba9b;
+  --pet-cream: #fffbf8;
+  --pet-cream-soft: #fff4ef;
+  --pet-white: #ffffff;
+  --pet-muted: #667085;
+  --pet-border: #f1e4df;
+
+  position: fixed;
+  z-index: 2147483000;
+
+  width: var(--pet-size, 132px);
+  height: calc(var(--pet-size, 132px) * 13 / 12);
+
+  pointer-events: none;
+  overflow: visible;
+
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+
+  font-family:
+    "Inter Variable",
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  isolation: isolate;
 }
+
+.khammas-pet-root *,
+.khammas-pet-root *::before,
+.khammas-pet-root *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   CHARACTER
+========================================= */
+
 .khammas-pet-character {
-  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
-  padding: 0; border: 0; background-image: url('/images/khammas.webp');
-  background-repeat: no-repeat; background-size: 800% 1100%; background-color: transparent;
-  cursor: grab; pointer-events: auto; touch-action: none;
-  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 22%));
-  transition: filter 160ms ease, transform 160ms ease;
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+
+  background-image: url('/images/khammas.webp');
+  background-repeat: no-repeat;
+  background-size: 800% 1100%;
+  background-color: transparent;
+
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+
+  filter: drop-shadow(0 8px 12px rgb(23 32 51 / 16%));
+
+  transition:
+    filter 160ms ease,
+    transform 160ms ease;
+
+  -webkit-tap-highlight-color: transparent;
 }
-.khammas-pet-character:hover { filter: drop-shadow(0 10px 16px rgb(139 92 246 / 35%)); transform: translateY(-3px); }
-.khammas-pet-root.is-dragging .khammas-pet-character { cursor: grabbing; transform: scale(1.04); }
+
+.khammas-pet-character:hover {
+  filter: drop-shadow(0 10px 16px rgb(249 115 96 / 28%));
+  transform: translateY(-3px);
+}
+
+.khammas-pet-character:active {
+  cursor: grabbing;
+}
+
+.khammas-pet-root.is-dragging .khammas-pet-character {
+  cursor: grabbing;
+  transform: scale(1.04);
+}
+
+.khammas-pet-character:focus-visible {
+  outline: 2px solid var(--pet-coral);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* =========================================
+   MENU TOGGLE
+========================================= */
+
 .khammas-pet-menu-toggle {
-  position: absolute; z-index: 3; top: 4px; right: -5px; width: 28px; height: 28px;
-  padding: 0 0 5px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 50%;
-  background: #211a32; color: #fff; font-size: 21px; line-height: 20px; cursor: pointer;
-  opacity: 0; pointer-events: auto; transition: opacity 150ms ease, transform 150ms ease;
+  position: absolute;
+  z-index: 3;
+
+  top: 4px;
+  right: -5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  padding: 0 0 5px;
+
+  border: 1px solid var(--pet-border);
+  border-radius: 50%;
+
+  background: var(--pet-white);
+  color: var(--pet-ink);
+
+  font-family: inherit;
+  font-size: 21px;
+  line-height: 20px;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  opacity: 0;
+
+  box-shadow: 0 4px 12px rgb(23 32 51 / 10%);
+
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease,
+    background 150ms ease,
+    color 150ms ease;
 }
-.khammas-pet-root:hover .khammas-pet-menu-toggle, .khammas-pet-menu-toggle:focus-visible { opacity: 1; }
-.khammas-pet-menu-toggle:hover { transform: scale(1.1); }
-.khammas-pet-menu, .khammas-pet-chat {
-  position: fixed; z-index: 5; overflow-y: auto;
-  padding: 9px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 15px;
-  background: #171321; color: #f8f7ff; box-shadow: 0 16px 45px rgb(0 0 0 / 38%);
-  pointer-events: auto; user-select: auto; -webkit-user-select: auto;
+
+.khammas-pet-root:hover .khammas-pet-menu-toggle,
+.khammas-pet-menu-toggle:focus-visible {
+  opacity: 1;
 }
-.khammas-pet-menu-title { padding: 7px 9px 9px; color: #c4b5fd; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
-.khammas-pet-menu button {
-  display: block; width: 100%; padding: 8px 9px; border: 0; border-radius: 8px;
-  background: transparent; color: #f8f7ff; font: inherit; font-size: 12px; text-align: left; cursor: pointer;
+
+.khammas-pet-menu-toggle:hover {
+  background: var(--pet-coral);
+  color: var(--pet-white);
+  transform: scale(1.08);
 }
-.khammas-pet-menu button:hover, .khammas-pet-menu button[aria-pressed="true"] { background: #302642; }
-.khammas-pet-menu button[aria-pressed="true"]::after { content: ' ✓'; color: #4ade80; }
-.khammas-pet-menu-divider { height: 1px; margin: 5px 3px; background: rgb(255 255 255 / 10%); }
-.khammas-pet-chat { display: flex; flex-direction: column; padding: 0; overflow: hidden; border-radius: 17px; }
-.khammas-pet-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #251c36; font-size: 13px; font-weight: 750; }
-.khammas-pet-chat-head span { display: flex; align-items: center; gap: 8px; }
-.khammas-pet-chat-head i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
-.khammas-pet-chat-head button { border: 0; background: transparent; color: white; font-size: 22px; cursor: pointer; }
-.khammas-pet-chat-messages { display: flex; flex-direction: column; gap: 8px; min-height: 0; max-height: 230px; padding: 12px; overflow-y: auto; }
-.khammas-pet-chat-message { max-width: 88%; padding: 9px 11px; border-radius: 12px; background: #302642; color: #f8f7ff; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
-.khammas-pet-chat-message.you { align-self: flex-end; background: #6c4cf1; }
-.khammas-pet-chat-form { display: flex; gap: 7px; padding: 9px 11px; border-top: 1px solid rgb(255 255 255 / 9%); }
-.khammas-pet-chat-form input { min-width: 0; flex: 1; padding: 9px 10px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 9px; outline: none; background: #211b2c; color: white; font: inherit; font-size: 16px; }
-.khammas-pet-chat-form input:focus-visible { outline: 2px solid #a78bfa; }
-.khammas-pet-chat-form input:focus { border-color: #8b5cf6; }
-.khammas-pet-chat-form button { width: 34px; border: 0; border-radius: 9px; background: #6c4cf1; color: white; cursor: pointer; }
-.khammas-pet-demo-label { padding: 0 12px 9px; color: #a69bb8; font-size: 10px; text-align: center; }
-@media (hover: none), (max-width: 520px) { .khammas-pet-menu-toggle { opacity: .85; } }
-@media (prefers-reduced-motion: reduce) { .khammas-pet-character, .khammas-pet-menu-toggle { transition: none; } }
+
+.khammas-pet-menu-toggle:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--pet-coral);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   MENU PANEL
+========================================= */
+
+.khammas-pet-menu,
+.khammas-pet-chat {
+  position: fixed;
+  z-index: 2147483001;
+
+  overflow-y: auto;
+
+  border: 1px solid var(--pet-border);
+  border-radius: 20px;
+
+  background: var(--pet-white);
+  color: var(--pet-ink);
+
+  box-shadow:
+    0 20px 55px rgb(23 32 51 / 13%),
+    0 4px 12px rgb(23 32 51 / 5%);
+
+  pointer-events: auto;
+
+  user-select: auto;
+  -webkit-user-select: auto;
+
+  overscroll-behavior: contain;
+}
+
+.khammas-pet-menu {
+  padding: 12px;
+
+  animation: khammas-panel-in 180ms ease both;
+}
+
+/* Menu heading */
+
+.khammas-pet-menu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 5px 5px 15px;
+}
+
+.khammas-pet-eyebrow {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--pet-coral-dark);
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.khammas-pet-menu-title {
+  color: var(--pet-ink);
+
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.khammas-pet-menu-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 37px;
+  height: 37px;
+
+  border-radius: 12px;
+
+  background: var(--pet-coral-soft);
+  color: var(--pet-coral-dark);
+
+  font-size: 17px;
+  font-weight: 850;
+}
+
+/* Section labels */
+
+.khammas-pet-menu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.khammas-pet-section-label {
+  display: block;
+
+  padding: 2px 7px 6px;
+
+  color: var(--pet-muted);
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+/* Movement buttons */
+
+.khammas-pet-menu-section > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 38px;
+
+  padding: 7px 9px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--pet-ink);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.khammas-pet-menu-section > button:hover {
+  background: var(--pet-cream-soft);
+  border-color: var(--pet-border);
+}
+
+.khammas-pet-menu-section > button[aria-pressed="true"] {
+  background: var(--pet-coral-soft);
+  border-color: rgb(249 115 96 / 20%);
+  color: var(--pet-coral-dark);
+}
+
+.khammas-pet-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: none;
+
+  width: 27px;
+  height: 27px;
+
+  border-radius: 8px;
+
+  background: var(--pet-cream-soft);
+  color: var(--pet-ink-soft);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.khammas-pet-menu-section > button[aria-pressed="true"]
+.khammas-pet-action-icon {
+  background: var(--pet-coral);
+  color: var(--pet-white);
+}
+
+.khammas-pet-action-status {
+  width: 6px;
+  height: 6px;
+
+  margin-left: auto;
+
+  border-radius: 50%;
+
+  background: transparent;
+}
+
+.khammas-pet-menu-section > button[aria-pressed="true"]
+.khammas-pet-action-status {
+  background: var(--pet-coral);
+  box-shadow: 0 0 0 3px rgb(249 115 96 / 13%);
+}
+
+.khammas-pet-menu-section > button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Dividers */
+
+.khammas-pet-menu-divider {
+  height: 1px;
+
+  margin: 11px 3px;
+
+  background: var(--pet-border);
+}
+
+/* Expression grid */
+
+.khammas-pet-expression-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.khammas-pet-expression-grid button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  min-width: 0;
+  min-height: 36px;
+
+  padding: 7px 8px;
+
+  border: 1px solid var(--pet-border);
+  border-radius: 9px;
+
+  background: var(--pet-cream);
+  color: var(--pet-ink);
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.khammas-pet-expression-grid button:hover {
+  background: var(--pet-coral-soft);
+  border-color: var(--pet-peach);
+  transform: translateY(-1px);
+}
+
+.khammas-pet-expression-grid button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: none;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 6px;
+
+  background: var(--pet-white);
+
+  font-size: 12px;
+}
+
+/* Menu footer */
+
+.khammas-pet-menu-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.khammas-pet-menu-footer button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  width: 100%;
+  min-height: 37px;
+
+  padding: 8px 9px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--pet-ink);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.khammas-pet-menu-footer button:hover {
+  background: var(--pet-cream-soft);
+  border-color: var(--pet-border);
+}
+
+.khammas-pet-footer-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  border-radius: 8px;
+
+  background: var(--pet-cream-soft);
+  color: var(--pet-coral-dark);
+
+  font-size: 14px;
+}
+
+.khammas-pet-menu-footer .khammas-pet-chat-shortcut {
+  justify-content: flex-start;
+
+  background: var(--pet-coral);
+  color: var(--pet-white);
+}
+
+.khammas-pet-menu-footer .khammas-pet-chat-shortcut:hover {
+  background: var(--pet-coral-dark);
+  border-color: var(--pet-coral-dark);
+}
+
+.khammas-pet-menu-footer .khammas-pet-chat-shortcut
+.khammas-pet-footer-icon {
+  background: rgb(255 255 255 / 20%);
+  color: var(--pet-white);
+}
+
+.khammas-pet-chat-shortcut > span:last-child {
+  margin-left: auto;
+  font-size: 16px;
+}
+
+/* =========================================
+   CHAT WINDOW
+========================================= */
+
+.khammas-pet-chat {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 180px;
+
+  padding: 0;
+
+  overflow: hidden;
+  border-radius: 19px;
+
+  animation: khammas-panel-in 180ms ease both;
+}
+
+/* Chat header */
+
+.khammas-pet-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex: none;
+
+  padding: 12px 14px;
+
+  background: var(--pet-cream-soft);
+  border-bottom: 1px solid var(--pet-border);
+}
+
+.khammas-pet-chat-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.khammas-pet-chat-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 12px;
+
+  background: var(--pet-coral);
+  color: var(--pet-white);
+
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.khammas-pet-chat-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.khammas-pet-chat-name strong {
+  color: var(--pet-ink);
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.khammas-pet-chat-name small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--pet-muted);
+
+  font-size: 10px;
+}
+
+.khammas-pet-chat-name small i {
+  display: block;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+}
+
+.khammas-pet-chat-head > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 29px;
+  height: 29px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--pet-muted);
+
+  font-family: inherit;
+  font-size: 22px;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.khammas-pet-chat-head > button:hover {
+  background: var(--pet-coral-soft);
+  color: var(--pet-coral-dark);
+}
+
+/* Messages */
+
+.khammas-pet-chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+
+  min-height: 0;
+  max-height: 230px;
+
+  padding: 13px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: var(--pet-white);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--pet-peach) transparent;
+}
+
+.khammas-pet-chat-message {
+  max-width: 88%;
+
+  padding: 9px 11px;
+
+  border: 1px solid var(--pet-border);
+  border-radius: 12px;
+
+  background: var(--pet-cream-soft);
+  color: var(--pet-ink);
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.khammas-pet-chat-message.khammas {
+  align-self: flex-start;
+
+  border-bottom-left-radius: 4px;
+}
+
+.khammas-pet-chat-message.you {
+  align-self: flex-end;
+
+  border: 1px solid var(--pet-coral);
+  border-bottom-right-radius: 4px;
+
+  background: var(--pet-coral);
+  color: var(--pet-white);
+}
+
+/* Chat form */
+
+.khammas-pet-chat-form {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+
+  padding: 10px 11px;
+
+  border-top: 1px solid var(--pet-border);
+  background: var(--pet-white);
+}
+
+.khammas-pet-chat-form input {
+  min-width: 0;
+  flex: 1;
+
+  height: 39px;
+
+  padding: 9px 11px;
+
+  border: 1px solid var(--pet-border);
+  border-radius: 10px;
+
+  outline: none;
+
+  background: var(--pet-cream);
+  color: var(--pet-ink);
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.khammas-pet-chat-form input::placeholder {
+  color: #98a0ae;
+}
+
+.khammas-pet-chat-form input:focus,
+.khammas-pet-chat-form input:focus-visible {
+  border-color: var(--pet-coral);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(249 115 96 / 13%);
+}
+
+.khammas-pet-chat-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: none;
+
+  width: 39px;
+  height: 39px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: var(--pet-coral);
+  color: var(--pet-white);
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.khammas-pet-chat-form button:hover:not(:disabled) {
+  background: var(--pet-coral-dark);
+  transform: translateY(-1px);
+}
+
+.khammas-pet-chat-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Demo label */
+
+.khammas-pet-demo-label {
+  flex: none;
+
+  padding: 0 12px 10px;
+
+  background: var(--pet-white);
+  color: var(--pet-muted);
+
+  font-size: 10px;
+  text-align: center;
+}
+
+/* =========================================
+   PANEL ANIMATION
+========================================= */
+
+@keyframes khammas-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.khammas-pet-root button:focus-visible {
+  outline: 2px solid var(--pet-coral);
+  outline-offset: 3px;
+}
+
+@media (hover: none), (max-width: 520px) {
+  .khammas-pet-menu-toggle {
+    opacity: 0.95;
+  }
+}
+
+@media (max-width: 480px) {
+  .khammas-pet-root {
+    max-width: calc(100vw - 8px);
+  }
+
+  .khammas-pet-menu,
+  .khammas-pet-chat {
+    max-width: calc(100vw - 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .khammas-pet-character,
+  .khammas-pet-menu-toggle,
+  .khammas-pet-menu,
+  .khammas-pet-chat,
+  .khammas-pet-menu button,
+  .khammas-pet-chat-form button {
+    animation: none !important;
+    transition: none !important;
+  }
+}

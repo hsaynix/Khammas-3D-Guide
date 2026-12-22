@@ -1,44 +1,332 @@
-@import "tailwindcss";
 
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "tailwindcss";
+
+/* =========================================
+   KHAMMAS — TAILWIND CSS V4 THEME
+========================================= */
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter Variable", Inter, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif;
+
+  /* Brand */
+  --color-coral: #f97360;
+  --color-coral-dark: #ea624f;
+  --color-coral-soft: #fff0eb;
+  --color-peach: #fdba9b;
+
+  /* Navy */
+  --color-navy: #172033;
+  --color-navy-light: #243149;
+  --color-navy-soft: #344158;
+
+  /* Interface */
+  --color-muted: #667085;
+  --color-muted-light: #8992a3;
+  --color-border: #f1e4df;
+  --color-border-strong: #e8d8d2;
+  --color-surface: #ffffff;
+
+  /* Backgrounds */
+  --color-background: #fffaf7;
+  --color-background-soft: #fff4ef;
+  --color-background-muted: #faf5f2;
+
+  /* Cream */
+  --color-cream: #fffaf7;
+  --color-cream-soft: #fff4ef;
+
+  /* Status */
+  --color-success: #16845b;
+  --color-success-bg: #eaf7f0;
+  --color-warning: #9a6419;
+  --color-warning-bg: #fff4df;
+  --color-info: #a64d3f;
+  --color-info-bg: #fff0eb;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 30px rgb(23 32 51 / 5%);
+  --shadow-card: 0 18px 55px rgb(23 32 51 / 8%);
+  --shadow-coral: 0 12px 30px rgb(249 115 96 / 22%);
+}
+
+/* =========================================
+   GLOBAL BASE
+========================================= */
 
 :root {
-  font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-synthesis: none;
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
   color-scheme: light;
+  color: var(--color-navy);
+  background: var(--color-background);
+
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
   min-width: 320px;
-  background: #fff;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-}
 
-button,
-a {
+  background: var(--color-background);
+  color: var(--color-navy);
+
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+
   -webkit-tap-highlight-color: transparent;
 }
 
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid #a78bfa;
-  outline-offset: 3px;
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   MEDIA
+========================================= */
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+p {
+  margin-top: 0;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+ul {
+  padding: 0;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:where(
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 4px;
 }
 
 ::selection {
-  color: #fff;
-  background: #7c3aed;
+  color: #ffffff;
+  background: var(--color-navy);
 }
+
+/* =========================================
+   LENIS SMOOTH SCROLL
+========================================= */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* =========================================
+   GSAP SCROLL REVEALS
+========================================= */
+
+.gsap-reveal {
+  will-change: transform, opacity;
+}
+
+/* =========================================
+   TYPEWRITER
+========================================= */
+
+.typewriter-text {
+  display: block;
+  max-width: 100%;
+}
+
+.typewriter-content {
+  display: inline-block;
+  max-width: 100%;
+  padding-right: 5px;
+
+  border-right: 3px solid currentColor;
+
+  white-space: normal;
+  overflow-wrap: break-word;
+
+  clip-path: inset(0 100% 0 0);
+
+  animation:
+    khammas-typewriter var(--typewriter-duration) steps(
+      var(--typewriter-characters),
+      end
+    ) forwards,
+    khammas-caret 0.8s step-end infinite;
+}
+
+.typewriter-static {
+  clip-path: none;
+  border-right: 0;
+  padding-right: 0;
+  animation: none;
+}
+
+@keyframes khammas-typewriter {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes khammas-caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* =========================================
+   KHAMMAS PET
+========================================= */
+
+.khammas-pet-root {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+
+.khammas-pet-root button,
+.khammas-pet-root input,
+.khammas-pet-root textarea,
+.khammas-pet-root [role="button"] {
+  pointer-events: auto;
+}
+
+.khammas-pet-root :focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -48,5 +336,47 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis,
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .gsap-reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .typewriter-content {
+    clip-path: none;
+    border-right: 0;
+    padding-right: 0;
+    animation: none;
+  }
+
+  .khammas-pet-root *,
+  .khammas-pet-root *::before,
+  .khammas-pet-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   HIGH CONTRAST
+========================================= */
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
   }
 }
